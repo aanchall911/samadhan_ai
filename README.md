@@ -4,6 +4,7 @@
 **BharatGen Embeddathon · Techfest 2026-27 · IIT Bombay**
 
 ---
+PPT LINK: https://docs.google.com/presentation/d/1hFtI_ajkItQrOE_BtOtHsT2lMvIsLTyc13NnYts_d0o/edit?usp=sharing
 
 ## The problem we are solving
 

@@ -1,0 +1,26 @@
+# All behaviour lives here. Change values, not code.
+embedder:
+  backend: mock            # mock = local dev stub (NOT a model, no cross-lingual). Set to http on 16 Dec.
+  url: "https://REPLACE_WITH_ENDPOINT_FROM_EMAIL"
+  api_key_env: PARAM2_API_KEY
+  auth_header: Authorization
+  auth_scheme: "Bearer "
+  model: param-2-embedding
+  request_template: {model: "{model}", input: "{texts}"}   # adjust to the real API shape
+  response_path: "data.*.embedding"                          # '*' = every item of a list
+  query_prefix: ""
+  doc_prefix: ""
+  batch_size: 32
+  timeout_s: 30
+  retries: 3
+cache: {enabled: false, path: .cache/emb.sqlite}
+call_log: results/model_calls.jsonl     # every model call, for the README
+routing:
+  knn_k: 2
+  proto_weight: 0.5        # blend of class-centroid and nearest-examples score
+  temperature: 0.05
+  min_score: 0.30          # below this -> human review
+  min_margin: 0.03         # top-2 too close -> human review
+dedupe: {threshold: 0.85}
+themes: {threshold: 0.75, min_size: 2}
+data: {seed: data/seed.csv}
